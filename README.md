@@ -1,2 +1,24 @@
-# wall-of-shame
-Vulnerable blog site written in PHP (as part of the "Project Activity" course at FEFU)
+# Доска позора (Wall of Shame)
+Уязвимый блог, написанный на PHP (в рамках предмета "Проектная деятельность", ДВФУ)
+
+## Участники команды
+
+Проект написан с нуля студентами группы Б9124-10.03.01отзи(2) ДВФУ.
+
+Над проектом работали:
+
+**Пушкарь Сергей** ([@k10nex](https://github.com/k10nex)) - Full Stack, TeamLead
+
+**Литвиненко Денис** ([@???](https://github.com/???)) - ???
+
+**Онищенко Алёна** ([@iydkmigthtky](https://github.com/iydkmigthtky)) - ???
+
+**Талькова-Приходько Элеонора** ([@elratva](https://github.com/elratva)) - ???
+
+## Деплой
+
+...
+
+## Предполагаемая цепочка компрометации
+
+...
