@@ -9,11 +9,11 @@
 
 **Пушкарь Сергей** ([@k10nex](https://github.com/k10nex)) - Full Stack, TeamLead
 
-**Литвиненко Денис** ([@???](https://github.com/???)) - ???
-
 **Онищенко Алёна** ([@iydkmigthtky](https://github.com/iydkmigthtky)) - ???
 
 **Талькова-Приходько Элеонора** ([@elratva](https://github.com/elratva)) - ???
+
+**Литвиненко Денис** ([@???](https://github.com/???)) - ???
 
 ## Деплой
 
