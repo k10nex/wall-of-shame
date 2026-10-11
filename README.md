@@ -8,11 +8,11 @@
 
 **Пушкарь Сергей** ([@k10nex](https://github.com/k10nex)) - Full Stack, TeamLead
 
-**Онищенко Алёна** ([@iydkmigthtky](https://github.com/iydkmigthtky)) - ???
+**Онищенко Алёна** ([@iydkmigthtky](https://github.com/iydkmigthtky)) - оформление отчета
 
-**Талькова-Приходько Элеонора** ([@elratva](https://github.com/elratva)) - ???
+**Талькова-Приходько Элеонора** ([@elratva](https://github.com/elratva)) - оформление отчета
 
-**Литвиненко Денис** ([@deenlll](https://github.com/deenlll)) - ???
+**Литвиненко Денис** ([@deenlll](https://github.com/deenlll)) - эксплуатация, практическая часть отчета
 
 ## Деплой
 
