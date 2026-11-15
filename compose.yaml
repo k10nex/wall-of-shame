@@ -19,6 +19,16 @@ services:
       - /bin/sh
       - -c
       - composer install --no-interaction --prefer-dist && apache2-foreground
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "php -r 'exit(@fsockopen(\"127.0.0.1\", 80) === false ? 1 : 0);'"
+        ]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+      start_period: 10s
     depends_on:
       db:
         condition: service_healthy
@@ -68,6 +78,22 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  
+  admin-bot:
+    build:
+      context: ./docker/admin-bot
+    environment:
+      APP_HOST: app
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_TOTP_SECRET: ${ADMIN_TOTP_SECRET}
+      ADMIN_VISIT_INTERVAL_SECONDS: ${ADMIN_VISIT_INTERVAL_SECONDS:-60}
+      ADMIN_VISIT_DWELL_SECONDS: ${ADMIN_VISIT_DWELL_SECONDS:-5}
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
 
 volumes:
   db_data:

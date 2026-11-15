@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+session_set_cookie_params([
+    'httponly' => false,
+    'samesite' => 'Lax',
+]);
+
 session_start();
 
 require_once __DIR__ . '/../vendor/autoload.php';
