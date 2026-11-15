@@ -34,3 +34,14 @@ function requireAuthentication(): array
 
     return $user;
 }
+
+function requireAdministrator(): array
+{
+    $user = requireAuthentication();
+
+    if (($user['role'] ?? null) !== 'admin') {
+        redirect('/');
+    }
+
+    return $user;
+}

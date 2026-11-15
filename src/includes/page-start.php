@@ -25,7 +25,7 @@ $pageTitle ??= 'Доска позора';
     <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-    <main class="page">
+    <main class="page<?= !empty($widePage) ? ' page--wide' : '' ?>">
         <div class="brand">
             <a class="brand__title" href="/">Доска позора</a>
             <p class="brand__subtitle">Добро пожаловать. Снова.</p>
