@@ -2,33 +2,48 @@
 
 declare(strict_types=1);
 
-echo '<h1>Тест окружения</h1>';
-echo '<p>PHP ' . PHP_VERSION . '</p>';
+require_once __DIR__ . '/includes/auth.php';
+$user = currentUser();
 
-try {
-    $database = new PDO(
-        'mysql:host=' . getenv('DB_HOST')
-            . ';port=' . getenv('DB_PORT')
-            . ';dbname=' . getenv('DB_NAME')
-            . ';charset=utf8mb4',
-        getenv('DB_USER'),
-        getenv('DB_PASSWORD'),
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        ]
-    );
+$pageTitle = 'Доска позора';
 
-    $version = $database->query('SELECT VERSION()')->fetchColumn();
+require __DIR__ . '/includes/page-start.php';
 
-    echo '<p>БД подключена успешно</p>';
-    echo '<p>Версия базы: '
-        . htmlspecialchars((string) $version, ENT_QUOTES, 'UTF-8')
-        . '</p>';
-} catch (PDOException $exception) {
-    http_response_code(500);
+?>
+<?php if ($user === null): ?>
+    <section class="panel">
+        <h1 class="panel__title">
+            Начните позориться публично уже сегодня!
+        </h1>
 
-    echo '<p>Не удалось подключиться к БД.</p>';
-    echo '<pre>'
-        . htmlspecialchars($exception->getMessage(), ENT_QUOTES, 'UTF-8')
-        . '</pre>';
-}
+        <div class="form">
+            <a class="button" href="/register.php">
+                Зарегистрироваться
+            </a>
+
+            <a class="button" href="/login.php">
+                Войти
+            </a>
+        </div>
+    </section>
+<?php else: ?>
+    <section class="panel">
+        <h1 class="panel__title">
+            Привет, <?= escape($user['username']) ?>!
+        </h1>
+
+        <p>
+            Роль:
+            <?= escape($user['role']) ?>
+        </p>
+
+        <form method="post" action="/logout.php">
+            <button class="button button--secondary" type="submit">
+                Выйти
+            </button>
+        </form>
+    </section>
+<?php endif; ?>
+<?php
+
+require __DIR__ . '/includes/page-end.php';

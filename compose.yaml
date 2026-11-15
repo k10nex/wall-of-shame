@@ -6,12 +6,19 @@ services:
       - "${APP_PORT:-8080}:80"
     volumes:
       - ./src:/var/www/html
+      - composer_vendor:/var/www/html/vendor
     environment:
       DB_HOST: db
       DB_PORT: 3306
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_TOTP_SECRET: ${ADMIN_TOTP_SECRET}
+      COMPOSER_ALLOW_SUPERUSER: 1
+    command:
+      - /bin/sh
+      - -c
+      - composer install --no-interaction --prefer-dist && apache2-foreground
     depends_on:
       db:
         condition: service_healthy
@@ -64,3 +71,4 @@ services:
 
 volumes:
   db_data:
+  composer_vendor:
