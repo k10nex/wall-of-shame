@@ -33,6 +33,8 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
+Сервис будет доступен на http://localhost/
+
 Выключение:
 
 - Обычное:
