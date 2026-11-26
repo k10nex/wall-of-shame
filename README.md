@@ -33,7 +33,7 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
-Сервис будет доступен на http://localhost/
+С дефолтным env блог будет доступен на http://localhost:8080/ , phpMyAdmin на :8081
 
 Выключение:
 
