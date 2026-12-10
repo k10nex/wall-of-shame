@@ -89,6 +89,9 @@ services:
       ADMIN_TOTP_SECRET: ${ADMIN_TOTP_SECRET}
       ADMIN_VISIT_INTERVAL_SECONDS: ${ADMIN_VISIT_INTERVAL_SECONDS:-60}
       ADMIN_VISIT_DWELL_SECONDS: ${ADMIN_VISIT_DWELL_SECONDS:-5}
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     depends_on:
       app:
         condition: service_healthy
