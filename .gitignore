@@ -1,1 +1,5 @@
 .env
+vendor
+!src/vendor/
+src/vendor/*
+!src/vendor/.gitkeep
